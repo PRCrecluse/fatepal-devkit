@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FP-TIME",
+    "question": "出生记录遇到夏令时回拨，怎样保留两个可能的 UTC 时刻？",
+    "example": "2021-11-07T01:30 · America/New_York",
+    "output": "两条候选时刻、时差和时区库版本",
+    "repo": "https://github.com/PRCrecluse/fatepal-civil-time",
+    "guide": "https://fatepal.ai/tools/astro-chart",
+    "operation": "read_time_guide",
+    "version": "1.0.0"
+  },
+  {
+    "id": "FP-PILLARS",
+    "question": "如何查出一行四柱里配错的月干或时干？",
+    "example": "甲子 戊寅 丙申 戊子",
+    "output": "逐项通过、冲突或跳过，及适用的预期干支",
+    "repo": "https://github.com/PRCrecluse/fatepal-bazi-check",
+    "guide": "https://fatepal.ai/learn/bazi-basics/hour-pillar",
+    "operation": "read_pillars_guide",
+    "version": "1.0.0"
+  },
+  {
+    "id": "FP-GRAPH",
+    "question": "如何由两列闸门核对完整通道和九大中心的连接？",
+    "example": "personality=[20], design=[34]",
+    "output": "完整通道、中心分组和连通路径",
+    "repo": "https://github.com/PRCrecluse/fatepal-bodygraph",
+    "guide": "https://fatepal.ai/tools/human-design",
+    "operation": "read_graph_guide",
+    "version": "1.0.0"
+  },
+  {
+    "id": "FP-LOCAL",
+    "question": "如何让本地助手核对排盘输入且不调用排盘接口？",
+    "example": "MCP stdio 与合成参数",
+    "output": "三个离线工具的结构化返回",
+    "repo": "https://github.com/PRCrecluse/fatepal-mcp",
+    "guide": "https://fatepal.ai/developers",
+    "operation": "read_local_guide",
+    "version": "1.0.0"
+  }
+]

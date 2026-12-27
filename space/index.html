@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四柱录入校验用例库 · FatePal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183c36;--green:#11604d;--gold:#995229;--line:#d9e1d9;--muted:#536a62;--wash:#edf5ef}
+body{margin:0;background:#f5f6f1;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1176px;margin:auto;padding:22px clamp(12px,3vw,36px) 30px}
+button,select,input{font:inherit;color:inherit;border:1px solid #bdcbc4;background:white;border-radius:8px;padding:8px 12px;min-width:0}
+button,select{cursor:pointer}
+button:hover{background:var(--wash)}
+:focus-visible{outline:3px solid #d18836;outline-offset:2px}
+a{color:var(--green);text-underline-offset:.25em;text-decoration-thickness:1px}
+header,nav,.line,.toolbar,.item,.actions,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.08em}
+.logo{display:grid;grid-template-columns:repeat(4,5px);gap:3px;align-items:center;height:30px}
+.logo i{display:block;height:21px;background:var(--green);border-radius:2px}
+.logo i:nth-child(2){height:30px}.logo i:last-child{height:16px;background:#bc6539}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(26px,4vw,38px)/1.3 "Songti SC",serif;letter-spacing:.03em}
+header+div{padding:20px 0;border-top:1px solid var(--line)}
+.intro p{margin-top:8px;color:var(--muted)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tally{display:flex;gap:24px}
+.tally div{border-left:2px solid #bccac2;padding-left:10px}
+.tally b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.tally span,small,.sub{font-size:13px;color:var(--muted)}
+.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto auto;margin-bottom:14px;gap:8px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#144d41}
+#workspace{display:grid;grid-template-columns:minmax(264px,33%) minmax(0,1fr);gap:16px;align-items:start}
+aside,article,#empty,.mobile-nav{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+aside .line{padding:14px 15px}
+#list{max-height:580px;overflow:auto;border-top:1px solid var(--line)}
+.item{display:block;padding:13px 14px;border:0;border-radius:0;width:100%;text-align:left;border-bottom:1px solid #e6ece7}
+.item .line{padding:0;font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.item[aria-current="true"]{background:#e3f0e7;box-shadow:inset 4px 0 var(--green)}
+.item strong{display:block;margin:4px 0;font-size:16px}
+.item code{font-size:14px;color:#485b53}
+article{padding:clamp(14px,3vw,27px)}
+#badge,.category{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--wash);color:var(--green)}
+#badge[data-state=fail],.fail{color:#8a421d;background:#faebdf}
+h2{margin:12px 0;font-size:23px}
+.raw{padding:11px 12px;background:#f5f7f4;border:1px solid #e5ebe5;border-radius:7px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;overflow-wrap:anywhere}
+.raw code{font-size:16px;white-space:pre-wrap}
+.pillars{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin:15px 0 9px}
+.pillar{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 0;background:#f9fbf8;min-width:0;text-align:center}
+.pillar b{font-size:clamp(19px,3vw,26px);font-family:"Songti SC",serif;overflow-wrap:anywhere}
+.pillar span{font-size:12px;margin-top:3px}
+.pillar.fail{background:#fff5ec;border-color:#e8c8ab}
+.linkchecks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.linkchecks div{border-radius:7px;padding:9px 10px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pass{background:var(--wash);color:var(--green)}
+.skip{color:#51635e;background:#eff0ef}
+#reason{line-height:1.75;margin:14px 0;overflow-wrap:anywhere}
+#format{padding:12px;border-radius:8px;margin-top:14px}
+h3{font-size:15px}
+#cmd{background:#133830;color:#f5fcf8;display:block;border-radius:8px;padding:13px;margin:8px 0;white-space:pre-wrap;word-break:break-all;font:14px/1.6 ui-monospace,monospace}
+.actions{gap:8px;justify-content:flex-start}
+.actions button,.mobile-nav button{font-size:14px}
+#feedback{font-size:13px;color:var(--green);display:block;min-height:1.55em;margin-top:5px}
+footer{margin-top:15px;font-size:13px;color:var(--muted)}
+#empty{text-align:center;padding:48px 12px}
+#empty button{margin-top:15px}
+.mobile-nav{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ #workspace{display:block}aside{display:none}
+ .toolbar{grid-template-columns:1fr 1fr}
+ .toolbar input{grid-column:span 2}
+ .mobile-nav{display:flex;margin-bottom:10px;align-items:center;gap:6px;padding:8px}
+ .mobile-nav select{flex:1;border:none;padding-left:2px;font-size:14px}
+ .mobile-nav button{padding:7px 10px}
+ .tally{gap:15px}.tally b{display:inline;font-size:17px;margin-right:5px}
+ .tally div{padding-left:6px}.tally span{font-size:12px}
+ header{margin-bottom:10px}header+div{padding:15px 0}
+ .hero{gap:10px}.intro p{font-size:14px}
+ h2{font-size:21px}.raw{gap:8px}
+ .pillars{gap:5px}.linkchecks div{font-size:13px}
+ .actions{gap:6px}.actions button{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FatePal <small>开发者用例</small></div>
+<nav><a target="_blank" rel="noopener noreferrer" href="https://fatepal.ai/learn/bazi-basics/hour-pillar">查起时表 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/PRCrecluse/fatepal-bazi-check">校验器源码 ↗</a></nav>
+</header>
+<div class="hero">
+<div class="intro"><h1>四柱录入校验用例库</h1><p>全部为合成输入。先选一例看预期结果，再用本地命令复验。</p></div>
+<div class="tally" aria-label="全库统计"><div><b id="total"></b><span>全部用例</span></div><div><b id="yes"></b><span>相符</span></div><div><b id="no"></b><span>待复核</span></div></div>
+</div>
+<div class="toolbar" role="search">
+<input type="search" id="search" aria-label="搜索用例" placeholder="按编号、干支、说明或规则名搜索">
+<select id="group" aria-label="用例类型"><option value="">全部类型</option></select>
+<select id="result" aria-label="预期结果"><option value="">全部结果</option><option value="pass">相符</option><option value="fail">待复核</option><option value="skip">含跳过项</option></select>
+<button id="clear">重置</button><button id="download" class="primary">导出 JSONL</button>
+</div>
+<noscript>请启用浏览器脚本，数据全部内嵌在此页。</noscript>
+<div id="empty" hidden><h2>没有找到匹配用例</h2><p>试试「亥时」或「空列」，也可以清除筛选条件。</p><button id="again">查看全部</button></div>
+<div id="workspace">
+<aside><div class="line"><strong>用例列表</strong><span class="sub" id="count" role="status"></span></div><div id="list"></div></aside>
+<div>
+<div class="mobile-nav"><button id="prev" aria-label="上一条">←</button><select id="caseSelect" aria-label="选择用例"></select><button id="next" aria-label="下一条">→</button></div>
+<article>
+<div class="line"><span class="sub" id="info"></span><strong id="badge"></strong></div>
+<h2 id="title"></h2>
+<div class="raw"><span class="sub">原文</span><code id="input"></code></div>
+<div id="format" class="fail" hidden></div>
+<div class="pillars" id="pillars"></div>
+<div class="linkchecks" id="relations"></div>
+<p id="reason"></p>
+<div class="line"><h3>复验命令</h3><small id="exit"></small></div>
+<code id="cmd"></code>
+<div class="actions"><button class="primary" id="copyCmd">复制命令</button><button id="copyInput">复制原始输入</button><button id="copyJSON">复制用例 JSON</button></div>
+<output id="feedback" aria-live="polite"></output>
+<small>在校验器源码目录内用 Python 3.9+ 运行。原文中「·」表示半角空格，「□」表示全角空格，「⇥」表示制表符。复制时会还原空白。</small>
+</article></div></div>
+<footer><span>v1.0.0 · 2026-12-27 · 本页离线可用</span><span>仅检查录入和配对规则，无法证明四柱对应真实时刻。</span></footer>
+</main>
+<script id="cases" type="application/json">[{"id":"FP-001","synthetic":true,"category":"合规输入","title":"连写八字","input":"甲辰丙寅甲午甲子","pillars":["甲辰","丙寅","甲午","甲子"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"丙寅","expected_hour":"甲子","note":"没有分隔符，按每两字一柱切分。寅月与子时都在起点。"},{"id":"FP-002","synthetic":true,"category":"合规输入","title":"两端空格","input":"  乙巳 己卯 乙丑 丁丑  ","pillars":["乙巳","己卯","乙丑","丁丑"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"己卯","expected_hour":"丁丑","note":"去掉行首和行尾空格，卯月和丑时都比起点多一格。"},{"id":"FP-003","synthetic":true,"category":"合规输入","title":"半角逗号","input":"丙申, 壬辰, 丙戌, 庚寅","pillars":["丙申","壬辰","丙戌","庚寅"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"壬辰","expected_hour":"庚寅","note":"逗号后面的空格不属于柱值。两个目标地支都在第三格。"},{"id":"FP-004","synthetic":true,"category":"合规输入","title":"全角逗号","input":"丁丑，乙巳，丁酉，癸卯","pillars":["丁丑","乙巳","丁酉","癸卯"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"乙巳","expected_hour":"癸卯","note":"丁年从壬寅数到乙巳，丁日从庚子数到癸卯。"},{"id":"FP-005","synthetic":true,"category":"合规输入","title":"顿号分栏","input":"戊戌、戊午、戊寅、丙辰","pillars":["戊戌","戊午","戊寅","丙辰"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"戊午","expected_hour":"丙辰","note":"顿号明确标记四个字段，戊与戌的位置不能交换。"},{"id":"FP-006","synthetic":true,"category":"合规输入","title":"制表符","input":"己未\t辛未\t己亥\t己巳","pillars":["己未","辛未","己亥","己巳"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"辛未","expected_hour":"己巳","note":"模拟从工作表粘贴四列。五格之后，月干为辛、时干为己。"},{"id":"FP-007","synthetic":true,"category":"合规输入","title":"全角空格","input":"庚子　甲申　庚辰　壬午","pillars":["庚子","甲申","庚辰","壬午"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"甲申","expected_hour":"壬午","note":"全角空白可以分栏。庚与乙共用一组起算表。"},{"id":"FP-008","synthetic":true,"category":"合规输入","title":"连续空白","input":"辛卯   丁酉  辛未   乙未","pillars":["辛卯","丁酉","辛未","乙未"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"丁酉","expected_hour":"乙未","note":"相邻空格连续出现时只算一个分隔位置。"},{"id":"FP-009","synthetic":true,"category":"合规输入","title":"混合逗号","input":"壬午,庚戌、壬申，戊申","pillars":["壬午","庚戌","壬申","戊申"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"庚戌","expected_hour":"戊申","note":"三种逗号式分隔符混用仍保留四列。"},{"id":"FP-010","synthetic":true,"category":"合规输入","title":"十干尾端","input":"癸亥 癸亥 癸未 辛酉","pillars":["癸亥","癸亥","癸未","辛酉"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"癸亥","expected_hour":"辛酉","note":"年、月柱相同不必然有错。癸年数到亥月恰好仍为癸干。"},{"id":"FP-011","synthetic":true,"category":"合规输入","title":"子月回绕","input":"甲午 丙子 己卯 甲戌","pillars":["甲午","丙子","己卯","甲戌"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"丙子","expected_hour":"甲戌","note":"从寅到子共十步，月干回到丙。戌时也比子时多十步。"},{"id":"FP-012","synthetic":true,"category":"合规输入","title":"末月末时","input":"庚申 己丑 癸酉 癸亥","pillars":["庚申","己丑","癸酉","癸亥"],"ok":true,"exit_code":0,"failed":[],"skipped":[],"expected_month":"己丑","expected_hour":"癸亥","note":"丑月和亥时均处在对应序列的最后一格。"},{"id":"FP-013","synthetic":true,"category":"列数错误","title":"缺末柱","input":"壬午 庚戌 壬申","pillars":["壬午","庚戌","壬申"],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"只有三段，不能假定漏掉的一定是时柱。"},{"id":"FP-014","synthetic":true,"category":"列数错误","title":"多一列","input":"甲辰,丙寅,甲午,甲子,备注","pillars":["甲辰","丙寅","甲午","甲子","备注"],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"备注被当作第五列，单柱检查不再执行。"},{"id":"FP-015","synthetic":true,"category":"列数错误","title":"首尾多逗号","input":",甲辰,丙寅,甲午,甲子,","pillars":["","甲辰","丙寅","甲午","甲子",""],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"首尾各有一个空列，实际为六项。"},{"id":"FP-016","synthetic":true,"category":"列数错误","title":"空行","input":"   ","pillars":[],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"清掉空白后没有可辨认的字段。这里测试文本入口，非 CSV 空行。"},{"id":"FP-017","synthetic":true,"category":"列数错误","title":"连写少一字","input":"甲辰丙寅甲午甲","pillars":["甲辰丙寅甲午甲"],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"七个字不会按两字切分，保留为一段。"},{"id":"FP-018","synthetic":true,"category":"列数错误","title":"逗号混用空格","input":"庚申,己丑 癸酉,癸亥","pillars":["庚申","己丑 癸酉","癸亥"],"ok":false,"exit_code":1,"failed":["format"],"skipped":[],"expected_month":null,"expected_hour":null,"note":"逗号优先。中间两个柱值仍放在同一列。"},{"id":"FP-019","synthetic":true,"category":"单柱错误","title":"年柱倒序","input":"辰甲 丙寅 甲午 甲子","pillars":["辰甲","丙寅","甲午","甲子"],"ok":false,"exit_code":1,"failed":["year"],"skipped":["year_month"],"expected_month":null,"expected_hour":"甲子","note":"辰为地支，甲为天干，年柱两字方向写反。"},{"id":"FP-020","synthetic":true,"category":"单柱错误","title":"月柱空值","input":"乙巳,,乙丑,丁丑","pillars":["乙巳","","乙丑","丁丑"],"ok":false,"exit_code":1,"failed":["month"],"skipped":["year_month"],"expected_month":null,"expected_hour":"丁丑","note":"双逗号留下空月柱，不能将日柱左移补空。"},{"id":"FP-021","synthetic":true,"category":"单柱错误","title":"日柱多字","input":"丙申 壬辰 丙戌日 庚寅","pillars":["丙申","壬辰","丙戌日","庚寅"],"ok":false,"exit_code":1,"failed":["day"],"skipped":["day_hour"],"expected_month":"壬辰","expected_hour":null,"note":"日柱多带了字段名，日上起时缺少有效依据。"},{"id":"FP-022","synthetic":true,"category":"单柱错误","title":"时支缺字","input":"丁丑 乙巳 丁酉 癸","pillars":["丁丑","乙巳","丁酉","癸"],"ok":false,"exit_code":1,"failed":["hour"],"skipped":["day_hour"],"expected_month":"乙巳","expected_hour":null,"note":"时柱只有天干，不能反猜时支。"},{"id":"FP-023","synthetic":true,"category":"单柱错误","title":"戍与戌","input":"戊戍、戊午、戊寅、丙辰","pillars":["戊戍","戊午","戊寅","丙辰"],"ok":false,"exit_code":1,"failed":["year"],"skipped":["year_month"],"expected_month":null,"expected_hour":"丙辰","note":"戍不是十二地支中的戌。保留原字供核对。"},{"id":"FP-024","synthetic":true,"category":"单柱错误","title":"已与己","input":"己未,辛未,已亥,己巳","pillars":["己未","辛未","已亥","己巳"],"ok":false,"exit_code":1,"failed":["day"],"skipped":["day_hour"],"expected_month":"辛未","expected_hour":null,"note":"已和己形近，前者不是天干。"},{"id":"FP-025","synthetic":true,"category":"单柱错误","title":"数字代支","input":"庚子 甲8 庚辰 壬午","pillars":["庚子","甲8","庚辰","壬午"],"ok":false,"exit_code":1,"failed":["month"],"skipped":["year_month"],"expected_month":null,"expected_hour":"壬午","note":"不得自行决定数字按第几位或哪个起点换算。"},{"id":"FP-026","synthetic":true,"category":"单柱错误","title":"空白末字段","input":"辛卯，丁酉，辛未，  ","pillars":["辛卯","丁酉","辛未",""],"ok":false,"exit_code":1,"failed":["hour"],"skipped":["day_hour"],"expected_month":"丁酉","expected_hour":null,"note":"结尾有明确分隔符，最后一栏保留为空。"},{"id":"FP-027","synthetic":true,"category":"奇偶不合","title":"年干年支相错","input":"甲巳 丙寅 甲午 甲子","pillars":["甲巳","丙寅","甲午","甲子"],"ok":false,"exit_code":1,"failed":["year"],"skipped":["year_month"],"expected_month":null,"expected_hour":"甲子","note":"甲与巳各自合法，却不会在六十甲子中配成一柱。"},{"id":"FP-028","synthetic":true,"category":"奇偶不合","title":"月干月支相错","input":"乙巳 戊卯 乙丑 丁丑","pillars":["乙巳","戊卯","乙丑","丁丑"],"ok":false,"exit_code":1,"failed":["month"],"skipped":["year_month"],"expected_month":null,"expected_hour":"丁丑","note":"戊卯的两个序号奇偶不同，先处理单柱错误。"},{"id":"FP-029","synthetic":true,"category":"奇偶不合","title":"日干日支相错","input":"丙申 壬辰 丙亥 庚寅","pillars":["丙申","壬辰","丙亥","庚寅"],"ok":false,"exit_code":1,"failed":["day"],"skipped":["day_hour"],"expected_month":"壬辰","expected_hour":null,"note":"丙和亥分别属于不同奇偶组，不能依照丙干起时。"},{"id":"FP-030","synthetic":true,"category":"奇偶不合","title":"时干时支相错","input":"丁丑 乙巳 丁酉 甲卯","pillars":["丁丑","乙巳","丁酉","甲卯"],"ok":false,"exit_code":1,"failed":["hour"],"skipped":["day_hour"],"expected_month":"乙巳","expected_hour":null,"note":"甲卯的配对不成立，本例不会给出候选时柱。"},{"id":"FP-031","synthetic":true,"category":"年上起月","title":"误套另一组年干","input":"甲辰戊寅甲午甲子","pillars":["甲辰","戊寅","甲午","甲子"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"丙寅","expected_hour":"甲子","note":"戊寅单独合法。若保留甲年和寅月，月干应为丙。"},{"id":"FP-032","synthetic":true,"category":"年上起月","title":"卯月多走两格","input":"乙巳 辛卯 乙丑 丁丑","pillars":["乙巳","辛卯","乙丑","丁丑"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"己卯","expected_hour":"丁丑","note":"乙年从戊寅走一步到己卯，辛干与此不合。"},{"id":"FP-033","synthetic":true,"category":"年上起月","title":"月干抄成年干","input":"丙申 丙辰 丙戌 庚寅","pillars":["丙申","丙辰","丙戌","庚寅"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"壬辰","expected_hour":"庚寅","note":"丙年辰月应取壬干，不能照搬年干。"},{"id":"FP-034","synthetic":true,"category":"年上起月","title":"子月按首月排","input":"丁丑 甲子 丁酉 癸卯","pillars":["丁丑","甲子","丁酉","癸卯"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"壬子","expected_hour":"癸卯","note":"寅月才是首月。丁年子月比壬寅多十步。"},{"id":"FP-035","synthetic":true,"category":"年上起月","title":"丑月错位","input":"戊戌 癸丑 戊寅 丙辰","pillars":["戊戌","癸丑","戊寅","丙辰"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"乙丑","expected_hour":"丙辰","note":"戊年从甲寅出发，丑月为乙丑。"},{"id":"FP-036","synthetic":true,"category":"年上起月","title":"同支换干","input":"癸亥 乙亥 癸未 辛酉","pillars":["癸亥","乙亥","癸未","辛酉"],"ok":false,"exit_code":1,"failed":["year_month"],"skipped":[],"expected_month":"癸亥","expected_hour":"辛酉","note":"癸年亥月恰为癸亥。只换天干也会引发跨柱冲突。"},{"id":"FP-037","synthetic":true,"category":"日上起时","title":"子时错组","input":"甲辰 丙寅 甲午 庚子","pillars":["甲辰","丙寅","甲午","庚子"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"丙寅","expected_hour":"甲子","note":"本例固定日干为甲，不涉及深夜换日。甲日子时应从甲子起。"},{"id":"FP-038","synthetic":true,"category":"日上起时","title":"丑时沿用时干","input":"乙巳 己卯 乙丑 乙丑","pillars":["乙巳","己卯","乙丑","乙丑"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"己卯","expected_hour":"丁丑","note":"乙日从丙子数到丁丑，不能把日柱直接重复一遍。"},{"id":"FP-039","synthetic":true,"category":"日上起时","title":"巳时与起时表不合","input":"己未 辛未 己亥 辛巳","pillars":["己未","辛未","己亥","辛巳"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"辛未","expected_hour":"己巳","note":"己日与甲日同组，巳时比甲子多五格。"},{"id":"FP-040","synthetic":true,"category":"日上起时","title":"午时混作子时","input":"庚子 甲申 庚辰 丙午","pillars":["庚子","甲申","庚辰","丙午"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"甲申","expected_hour":"壬午","note":"庚日子时为丙子，午时的天干已向后走了六步。"},{"id":"FP-041","synthetic":true,"category":"日上起时","title":"戌时回绕","input":"甲午 丙子 己卯 壬戌","pillars":["甲午","丙子","己卯","壬戌"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"丙子","expected_hour":"甲戌","note":"己日戌时的天干回到甲，壬戌单柱虽有效但不合日干。"},{"id":"FP-042","synthetic":true,"category":"日上起时","title":"亥时末格","input":"庚申 己丑 癸酉 辛亥","pillars":["庚申","己丑","癸酉","辛亥"],"ok":false,"exit_code":1,"failed":["day_hour"],"skipped":[],"expected_month":"己丑","expected_hour":"癸亥","note":"癸日子时从壬子开始，最后一格为癸亥。"},{"id":"FP-043","synthetic":true,"category":"组合错误","title":"两组同时不合","input":"丙申 戊辰 丙戌 壬寅","pillars":["丙申","戊辰","丙戌","壬寅"],"ok":false,"exit_code":1,"failed":["year_month","day_hour"],"skipped":[],"expected_month":"壬辰","expected_hour":"庚寅","note":"四个单柱都有效。年月和日时却各有一处关系不合。"},{"id":"FP-044","synthetic":true,"category":"组合错误","title":"年月跳过日时失败","input":"甲辰,,甲午,庚子","pillars":["甲辰","","甲午","庚子"],"ok":false,"exit_code":1,"failed":["month","day_hour"],"skipped":["year_month"],"expected_month":null,"expected_hour":"甲子","note":"月柱空缺，只跳过年上起月。日时关系仍可核对。"},{"id":"FP-045","synthetic":true,"category":"组合错误","title":"日时跳过年月失败","input":"甲辰 戊寅 甲午 甲巳","pillars":["甲辰","戊寅","甲午","甲巳"],"ok":false,"exit_code":1,"failed":["hour","year_month"],"skipped":["day_hour"],"expected_month":"丙寅","expected_hour":null,"note":"时柱配对不合法，年月之间还有一处独立差异。"},{"id":"FP-046","synthetic":true,"category":"组合错误","title":"两个起点均无效","input":"A丑 乙巳 辰甲 癸卯","pillars":["A丑","乙巳","辰甲","癸卯"],"ok":false,"exit_code":1,"failed":["year","day"],"skipped":["year_month","day_hour"],"expected_month":null,"expected_hour":null,"note":"年干不是天干，日柱方向颠倒。两组关系都失去有效起点。"},{"id":"FP-047","synthetic":true,"category":"组合错误","title":"同一组两项错误","input":"甲巳,戊卯,乙丑,丁丑","pillars":["甲巳","戊卯","乙丑","丁丑"],"ok":false,"exit_code":1,"failed":["year","month"],"skipped":["year_month"],"expected_month":null,"expected_hour":"丁丑","note":"年、月两列均无效，只跳过对应的一项跨柱检查。"},{"id":"FP-048","synthetic":true,"category":"组合错误","title":"四个空字段","input":"，，，","pillars":["","","",""],"ok":false,"exit_code":1,"failed":["year","month","day","hour"],"skipped":["year_month","day_hour"],"expected_month":null,"expected_hour":null,"note":"三个分隔符明确切出四个空字段，和没有任何字段的空行不同。"}]</script>
+<script>
+'use strict'
+const by=id=>document.getElementById(id)
+const rows=JSON.parse(by('cases').textContent)
+const label=['年柱','月柱','日柱','时柱'], keys=['year','month','day','hour']
+const text=(id,value)=>by(id).textContent=value
+const el=(name,value,cls='')=>{const item=document.createElement(name);item.textContent=value;item.className=cls;return item}
+const mark=s=>s.replaceAll(' ','·').replaceAll('　','□').replaceAll('\t','⇥')
+const fail=r=>r.ok?'相符':'待复核'
+const quote=s=>"'"+s.replaceAll("'","'\\''")+"'"
+let shown=[], current
+text('total',rows.length);text('yes',rows.filter(r=>r.ok).length);text('no',rows.filter(r=>!r.ok).length)
+for(const group of new Set(rows.map(r=>r.category)))by('group').add(new Option(group,group))
+function selectRow(r){
+ current=r
+ const index=shown.indexOf(r)
+ text('feedback','')
+ for(const b of by('list').children)b.setAttribute('aria-current',String(b.dataset.id===r.id))
+ by('caseSelect').value=r.id
+ text('info',r.id+'  /  '+r.category+'  ·  '+(index+1)+' / '+shown.length)
+ text('badge',fail(r));by('badge').dataset.state=r.ok?'pass':'fail'
+ text('title',r.title);text('input',mark(r.input))
+ const format=r.failed.includes('format')
+ by('format').hidden=!format;by('pillars').hidden=format;by('relations').hidden=format
+ text('format','列数复核 · 预期 4 列，实际 '+r.pillars.length+' 列。未继续检查单柱与配对。')
+ by('pillars').replaceChildren(...r.pillars.map((v,i)=>{
+  const problem=r.failed.includes(keys[i]),box=el('div','','pillar '+(problem?'fail':''))
+  box.append(el('small',label[i]||''),el('b',v||'空'),el('span',problem?'复核':'通过'))
+  return box
+ }))
+ by('relations').replaceChildren(...[['年上起月','year_month',r.expected_month],['日上起时','day_hour',r.expected_hour]].map(([name,key,target])=>{
+  const status=r.skipped.includes(key)?'skip':r.failed.includes(key)?'fail':'pass'
+  const box=el('div','',status)
+  box.append(el('span',name),el('strong',status==='skip'?'跳过':(status==='fail'?'应为 ':'相符 ')+target))
+  return box
+ }))
+ text('reason',r.note);text('exit','预期退出码 '+r.exit_code)
+ text('cmd','python3 -m fatepal_bazi_check --json -- '+quote(r.input))
+}
+function filter(preferred){
+ const q=by('search').value.toLowerCase().trim(), group=by('group').value,status=by('result').value
+ shown=rows.filter(r=>(!group||group===r.category)&&(!status||({pass:r.ok,fail:!r.ok,skip:r.skipped.length>0})[status])&&
+  [r.id,r.category,r.title,r.input,r.note,r.pillars.join(''),r.expected_month||'',r.expected_hour||'',...r.failed,...r.skipped].join(' ').toLowerCase().includes(q))
+ by('empty').hidden=!!shown.length;by('workspace').hidden=!shown.length
+ by('download').disabled=!shown.length;text('download','导出 JSONL ('+shown.length+')')
+ text('count',shown.length+' / '+rows.length)
+ by('list').replaceChildren();by('caseSelect').replaceChildren()
+ if(!shown.length)return
+ for(const r of shown){
+  const b=el('button','','item'),h=el('div','','line')
+  h.append(el('span',r.id+' · '+r.category),el('span',fail(r)))
+  b.dataset.id=r.id;b.append(h,el('strong',r.title),el('code',mark(r.input)))
+  b.onclick=()=>selectRow(r)
+  by('list').append(b);by('caseSelect').add(new Option(r.id+' '+r.title,r.id))
+ }
+ selectRow(shown.find(r=>r.id===preferred)||shown[0])
+ const selected=by('list').querySelector('[aria-current=true]')
+ by('list').scrollTop=selected.offsetTop-by('list').firstChild.offsetTop
+}
+function reset(){for(const k of ['group','result','search'])by(k).value='';filter('FP-031')}
+for(const k of ['group','result','search'])by(k).addEventListener('input',()=>filter())
+by('clear').onclick=by('again').onclick=reset
+by('caseSelect').onchange=e=>selectRow(shown.find(r=>r.id===e.target.value))
+by('prev').onclick=()=>selectRow(shown[(shown.indexOf(current)+shown.length-1)%shown.length])
+by('next').onclick=()=>selectRow(shown[(shown.indexOf(current)+1)%shown.length])
+async function copy(v,what){
+ try{await navigator.clipboard.writeText(v)}
+ catch{
+  const t=el('textarea','');t.value=v;t.style.position='fixed';t.style.left='-9999px';document.body.append(t);t.select()
+  let ok=false
+  try{ok=document.execCommand('copy')}catch{}
+  if(!ok){t.removeAttribute('style');t.setAttribute('aria-label','手动复制');by('feedback').replaceChildren(el('span','浏览器限制复制，请手动复制：'),t);t.select();return}
+  t.remove()
+ }
+ text('feedback',what+'已复制')
+}
+by('copyCmd').onclick=()=>copy(by('cmd').textContent,'命令')
+by('copyInput').onclick=()=>copy(current.input,'原始输入')
+by('copyJSON').onclick=()=>copy(JSON.stringify(current),'用例')
+by('download').onclick=()=>{
+ if(!shown.length)return
+ const a=el('a','')
+ a.download='fatepal-bazi-'+shown.length+'.jsonl'
+ a.href=URL.createObjectURL(new Blob([shown.map(r=>JSON.stringify(r)).join('\n')+'\n'],{type:'application/x-ndjson;charset=utf-8'}))
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+reset()
+</script>
+</body>
+</html>
