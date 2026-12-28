@@ -1,5 +1,7 @@
 # FatePal 开发工具与四柱校验样例集
 
+[English usage guide](README.en.md)
+
 在排盘软件中，钟表时间可能出现两次，四柱逐个合法也可能彼此冲突。这个项目把常见输入问题整理为可离线重放的小型测试集，并提供三个工具和本地助手的接入示例。
 
 ## 先看一个失败用例
@@ -41,3 +43,9 @@ python3 dataset/verify.py ../fatepal-bazi-check/fatepal_bazi_check.py
 ## 获取源码与维护
 
 [下载 v1.0.0 源码](https://github.com/PRCrecluse/fatepal-devkit/archive/refs/tags/v1.0.0.zip) 并解压后，在根目录运行 `python3 check.py`。源码使用 [MIT 许可](LICENSE)。欢迎按[贡献说明](CONTRIBUTING.md)提交可复现的合成样例。
+
+## 输入核对之后怎么比较两张盘？
+
+[排盘实验室](https://prcrecluse.github.io/fatepal/#lang=zh-CN)提供 168 组合成对照，使用 FPX 编号。原有 FP 编号的 48 条样例用于检查录入。比如 FP-031 复核年干和月柱的搭配，FPX-001 则在同一个钟点切换换日规则，日柱改变而时柱相同。两组编号分开保留。
+
+[三盘开源代码与命令行](https://github.com/PRCrecluse/fatepal) · [紫微三方四正速查](https://github.com/PRCrecluse/fatepal-ziwei-palaces) · [对照实验 MCP 工具](https://github.com/PRCrecluse/fatepal/blob/main/docs/agents.md)
