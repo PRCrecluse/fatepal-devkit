@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "cases": 371,
+  "effective_settings": 369,
+  "inputs": 309,
+  "rows": 1236,
+  "profiles": [
+    "civil_00",
+    "civil_23",
+    "solar_00",
+    "solar_23"
+  ],
+  "utc_instants": 252,
+  "case_differences": {
+    "both": 45,
+    "same": 239,
+    "bazi_only": 69,
+    "ziwei_only": 18
+  },
+  "unique_differences": {
+    "both": 45,
+    "same": 238,
+    "bazi_only": 68,
+    "ziwei_only": 18
+  },
+  "fixed_input_comparisons": {
+    "civil_00__solar_00": {
+      "bazi": 78,
+      "ziwei": 76,
+      "either": 78,
+      "both": 76
+    },
+    "civil_23__solar_23": {
+      "bazi": 71,
+      "ziwei": 69,
+      "either": 71,
+      "both": 69
+    },
+    "civil_00__civil_23": {
+      "bazi": 41,
+      "ziwei": 41,
+      "either": 41,
+      "both": 41
+    },
+    "solar_00__solar_23": {
+      "bazi": 42,
+      "ziwei": 42,
+      "either": 42,
+      "both": 42
+    }
+  },
+  "verified_nodes": [
+    "20.20.2",
+    "26.13.1"
+  ]
+}
