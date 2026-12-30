@@ -1,0 +1,23 @@
+# FatePal MCP Clock Settings
+
+Compare 1,236 explicit civil and solar clock profiles for BaZi and Zi Wei Dou Shu.
+
+## Interactive examples
+
+- [How do I align BaZi and Zi Wei clocks?](https://prcrecluse.github.io/fatepal-devkit/index.md)
+
+- [八字和紫微斗数，怎样对齐排盘时间？](https://prcrecluse.github.io/fatepal-devkit/zh-cn/index.md)
+
+- [八字和紫微斗數，排盤時間怎麼對齊？](https://prcrecluse.github.io/fatepal-devkit/zh-tw/index.md)
+
+## Reproduction
+
+- [CLI and methodology](https://github.com/PRCrecluse/fatepal-devkit/blob/main/mcp-clocks/README.md)
+
+- [Run results](https://prcrecluse.github.io/fatepal-devkit/data/settings.jsonl)
+
+- [Case IDs](https://prcrecluse.github.io/fatepal-devkit/data/references.jsonl)
+
+- [Summary](https://prcrecluse.github.io/fatepal-devkit/data/summary.json)
+
+- [Credit and licenses](https://prcrecluse.github.io/fatepal-devkit/NOTICE.md)
